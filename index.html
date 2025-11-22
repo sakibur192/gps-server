@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GPS Tracker</title>
+</head>
+<body>
+  <h2>📍 Live GPS Tracker Data</h2>
+  <pre id="dataBox">Waiting for data...</pre>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    socket.on("gps", (hex) => {
+      document.getElementById("dataBox").innerText = hex;
+    });
+  </script>
+</body>
+</html>
